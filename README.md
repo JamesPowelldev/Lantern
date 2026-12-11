@@ -33,8 +33,8 @@ Everything runs on your own machine. Your books, notes and audio never leave it.
 You need [Node.js](https://nodejs.org) 18 or newer. There are no npm packages to install: pdf.js is bundled in `vendor/`.
 
 ```bash
-git clone https://github.com/JamesPowelldev/lantern.git
-cd lantern
+git clone https://github.com/JamesPowelldev/Lantern.git
+cd Lantern
 node server.mjs --open
 ```
 
