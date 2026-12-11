@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern — reading room</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 6h9a3 3 0 0 1 3 3v17a2 2 0 0 0-2-2H6z' fill='%239a5b2e'/%3E%3Cpath d='M26 6h-6a2 2 0 0 0-2 2v18a2 2 0 0 1 2-2h6z' fill='%23c98c55'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></symbol>
+  <symbol id="i-toc" viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24"><path d="M4 18l5-12 5 12M5.8 14h6.4M15 18l3-7.5 3 7.5M16 16h4"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4" height="6.5" rx="1.6"/><rect x="16.5" y="14" width="4" height="6.5" rx="1.6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5.5v13M16 5.5v13" stroke-width="3.2"/></symbol>
+  <symbol id="i-back15" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4 3.5v4h4"/><text x="12" y="15.2" font-size="7" text-anchor="middle" fill="currentColor" stroke="none" font-family="Segoe UI,sans-serif" font-weight="600">15</text></symbol>
+  <symbol id="i-fwd15" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5"/><path d="M20 3.5v4h-4"/><text x="12" y="15.2" font-size="7" text-anchor="middle" fill="currentColor" stroke="none" font-family="Segoe UI,sans-serif" font-weight="600">15</text></symbol>
+  <symbol id="i-skipprev" viewBox="0 0 24 24"><path d="M6 6v12M18 6.5v11L9.5 12z"/></symbol>
+  <symbol id="i-skipnext" viewBox="0 0 24 24"><path d="M18 6v12M6 6.5v11l8.5-5.5z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></symbol>
+  <symbol id="i-follow" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1V19c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6.5V20"/></symbol>
+</svg>
+
+<!-- ============ Library ============ -->
+<section id="library" class="view">
+  <header class="lib-head">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 6h9a3 3 0 0 1 3 3v17a2 2 0 0 0-2-2H6z"/><path class="b2" d="M26 6h-6a2 2 0 0 0-2 2v18a2 2 0 0 1 2-2h6z"/></svg>
+      <div>
+        <h1>Lantern</h1>
+        <p class="sub">A quiet place to read your PDFs</p>
+      </div>
+    </div>
+    <div class="lib-actions">
+      <button class="btn ghost" id="libTheme" title="Appearance">
+        <svg class="ic"><use href="#i-type"/></svg><span>Appearance</span></button>
+      <label class="btn primary">
+        <svg class="ic"><use href="#i-plus"/></svg><span>Add a book</span>
+        <input type="file" id="fileInput" accept="application/pdf,.pdf" multiple hidden>
+      </label>
+    </div>
+  </header>
+
+  <div id="continue" class="continue" hidden></div>
+
+  <h2 class="shelf-title">Your shelf</h2>
+  <div id="shelf" class="shelf"></div>
+  <div id="emptyShelf" class="empty" hidden>
+    <svg class="ic big"><use href="#i-book"/></svg>
+    <p>No books yet. Drop a PDF anywhere on this page, or use <b>Add a book</b>.</p>
+  </div>
+  <p class="lib-foot">Books are kept in the <code>library</code> folder next to the app. Removing a book moves it to <code>library/_removed</code>.</p>
+</section>
+
+<!-- ============ Reader ============ -->
+<section id="reader" class="view" hidden>
+  <header class="bar top">
+    <button class="icon-btn" id="backBtn" title="Back to shelf"><svg class="ic"><use href="#i-back"/></svg></button>
+    <button class="icon-btn" id="tocBtn" title="Contents (T)"><svg class="ic"><use href="#i-toc"/></svg></button>
+    <div class="title-block">
+      <div id="bookTitle" class="book-title"></div>
+      <div id="chapterTitle" class="chapter-title"></div>
+    </div>
+    <div class="seg" id="modeSeg" role="tablist" aria-label="Layout">
+      <button data-mode="book" title="Two-page book (1)">Book</button>
+      <button data-mode="single" title="One page at a time (2)">Page</button>
+      <button data-mode="scroll" title="Continuous scroll (3)">Scroll</button>
+      <button data-mode="reflow" title="Reflowed text you can restyle (4)">Text</button>
+    </div>
+    <button class="icon-btn" id="listenBtn" title="Listen: audiobook (L)"><svg class="ic"><use href="#i-headphones"/></svg></button>
+    <button class="icon-btn" id="searchBtn" title="Search (/)"><svg class="ic"><use href="#i-search"/></svg></button>
+    <button class="icon-btn" id="markBtn" title="Bookmark this page (B)"><svg class="ic"><use href="#i-bookmark"/></svg></button>
+    <button class="icon-btn" id="settingsBtn" title="Appearance (S)"><svg class="ic"><use href="#i-type"/></svg></button>
+    <button class="icon-btn" id="fullBtn" title="Full screen (F)"><svg class="ic"><use href="#i-full"/></svg></button>
+  </header>
+
+  <main id="stage" class="stage" tabindex="-1">
+    <div id="pagesView" class="pages-view"></div>
+    <div id="scrollView" class="scroll-view" hidden></div>
+    <div id="reflowView" class="reflow-view" hidden><article id="reflowText" class="reflow-text"></article></div>
+    <button class="turn prev" id="prevZone" aria-label="Previous page"><svg class="ic"><use href="#i-left"/></svg></button>
+    <button class="turn next" id="nextZone" aria-label="Next page"><svg class="ic"><use href="#i-right"/></svg></button>
+    <div id="zoomBox" class="zoom-box">
+      <button class="icon-btn sm" id="zoomOut" title="Zoom out (-)"><svg class="ic"><use href="#i-minus"/></svg></button>
+      <button class="zoom-label" id="zoomLabel" title="Reset zoom (0)">Fit</button>
+      <button class="icon-btn sm" id="zoomIn" title="Zoom in (+)"><svg class="ic"><use href="#i-plus"/></svg></button>
+    </div>
+  </main>
+
+  <footer class="bar bottom">
+    <span id="pageLabel" class="page-label"></span>
+    <div class="scrub-wrap">
+      <div id="scrubMarks" class="scrub-marks"></div>
+      <input type="range" id="scrub" min="1" max="1" value="1" aria-label="Position in book">
+      <div id="scrubTip" class="scrub-tip" hidden></div>
+    </div>
+    <span id="progressLabel" class="progress-label"></span>
+  </footer>
+
+  <!-- Audiobook player -->
+  <div id="player" class="player" hidden>
+    <button class="icon-btn sm pl-prev" title="Previous chapter"><svg class="ic"><use href="#i-skipprev"/></svg></button>
+    <button class="icon-btn sm pl-back" title="Back 15 seconds"><svg class="ic"><use href="#i-back15"/></svg></button>
+    <button class="pl-play" title="Play (P)"></button>
+    <button class="icon-btn sm pl-fwd" title="Forward 15 seconds"><svg class="ic"><use href="#i-fwd15"/></svg></button>
+    <button class="icon-btn sm pl-next" title="Next chapter"><svg class="ic"><use href="#i-skipnext"/></svg></button>
+    <div class="pl-mid">
+      <div class="pl-row"><span class="pl-title"></span><span class="pl-time"></span></div>
+      <input type="range" class="pl-prog" min="0" max="1" step="0.1" value="0" aria-label="Position in chapter">
+    </div>
+    <button class="pl-rate" title="Playback speed">1×</button>
+    <button class="icon-btn sm pl-follow" title="Follow along"><svg class="ic"><use href="#i-follow"/></svg></button>
+    <button class="icon-btn sm pl-sleep" title="Sleep timer"><svg class="ic"><use href="#i-moon"/></svg><span></span></button>
+    <button class="icon-btn sm pl-list" title="Chapters"><svg class="ic"><use href="#i-list"/></svg></button>
+  </div>
+
+  <!-- Side panel: contents / bookmarks / search / listen -->
+  <aside id="panel" class="panel" hidden>
+    <div class="panel-tabs">
+      <button data-tab="toc">Contents</button>
+      <button data-tab="marks">Bookmarks</button>
+      <button data-tab="search">Search</button>
+      <button data-tab="listen">Listen</button>
+      <button class="icon-btn sm close" id="panelClose" title="Close"><svg class="ic"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="panel-body" data-body="toc"><ol id="tocList" class="toc"></ol></div>
+    <div class="panel-body" data-body="marks"><ul id="markList" class="marks"></ul></div>
+    <div class="panel-body" data-body="search">
+      <form id="searchForm" class="search-form">
+        <svg class="ic"><use href="#i-search"/></svg>
+        <input id="searchInput" type="search" placeholder="Search this book" autocomplete="off">
+      </form>
+      <div id="searchStatus" class="search-status"></div>
+      <ul id="searchResults" class="results"></ul>
+    </div>
+    <div class="panel-body" data-body="listen"></div>
+  </aside>
+</section>
+
+<!-- Appearance popover (shared by library + reader) -->
+<div id="settings" class="settings" hidden>
+  <div class="set-head"><h3>Appearance</h3>
+    <button class="icon-btn sm" id="settingsClose" title="Close"><svg class="ic"><use href="#i-close"/></svg></button></div>
+
+  <div class="set-sec">
+    <div class="set-label">Theme</div>
+    <div class="swatches" id="themeSwatches">
+      <button data-theme="paper"><span class="sw sw-paper">Aa</span>Paper</button>
+      <button data-theme="sepia"><span class="sw sw-sepia">Aa</span>Sepia</button>
+      <button data-theme="dusk"><span class="sw sw-dusk">Aa</span>Dark</button>
+      <button data-theme="midnight"><span class="sw sw-midnight">Aa</span>Midnight</button>
+    </div>
+    <label class="switch-row"><span>Monochrome<small>Grey tones only, pages and interface</small></span><input type="checkbox" data-set="mono"><i></i></label>
+    <label class="switch-row" data-dark-only><span>Darken pages<small>Inverts page colours to match the dark theme</small></span><input type="checkbox" data-set="invertPages"><i></i></label>
+  </div>
+
+  <div class="set-sec">
+    <div class="set-label">Light</div>
+    <label class="slider-row"><span>Brightness</span><input type="range" min="40" max="100" step="1" data-set="brightness"><output></output></label>
+    <label class="slider-row"><span>Warmth</span><input type="range" min="0" max="60" step="1" data-set="warmth"><output></output></label>
+    <label class="slider-row"><span>Page contrast</span><input type="range" min="70" max="150" step="1" data-set="contrast"><output></output></label>
+  </div>
+
+  <div class="set-sec" data-reflow-only>
+    <div class="set-label">Text view</div>
+    <div class="seg small" id="fontSeg">
+      <button data-font="serif" style="font-family:Georgia,serif">Serif</button>
+      <button data-font="book" style="font-family:'Palatino Linotype',Palatino,serif">Book</button>
+      <button data-font="sans" style="font-family:'Segoe UI',system-ui,sans-serif">Sans</button>
+      <button data-font="easy" style="font-family:Verdana,sans-serif">Easy</button>
+    </div>
+    <label class="slider-row"><span>Size</span><input type="range" min="14" max="30" step="1" data-set="fontSize"><output></output></label>
+    <label class="slider-row"><span>Line spacing</span><input type="range" min="1.3" max="2.2" step="0.05" data-set="lineHeight"><output></output></label>
+    <label class="slider-row"><span>Line length</span><input type="range" min="40" max="90" step="1" data-set="measure"><output></output></label>
+    <label class="switch-row"><span>Justify text</span><input type="checkbox" data-set="justify"><i></i></label>
+    <label class="switch-row"><span>Hide repeated lines<small>Strips watermarks, running headers and page numbers</small></span><input type="checkbox" data-set="hideRepeats"><i></i></label>
+  </div>
+
+  <div class="set-sec">
+    <div class="set-label">Behaviour</div>
+    <label class="switch-row"><span>Page-turn animation</span><input type="checkbox" data-set="flipAnim"><i></i></label>
+    <label class="switch-row"><span>Cover on its own<small>In book view, start spreads after the first page</small></span><input type="checkbox" data-set="coverAlone"><i></i></label>
+    <label class="switch-row"><span>Hide controls while reading</span><input type="checkbox" data-set="autoHide"><i></i></label>
+  </div>
+  <button class="btn ghost wide" id="resetSettings">Reset to defaults</button>
+</div>
+
+<div id="dim" class="dim" aria-hidden="true"></div>
+<div id="warm" class="warm" aria-hidden="true"></div>
+<div id="dropHint" class="drop-hint" hidden><div>Drop PDF to add it to your shelf</div></div>
+<div id="toast" class="toast" hidden></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

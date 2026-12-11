@@ -1,0 +1,26 @@
+# --- Your books and generated audio: never commit ---
+library/*
+!library/.gitkeep
+
+# --- Narrator (installed by tts/setup.bat) ---
+tts/venv/
+tts/models/
+tts/*.log
+
+# --- Voice lab (installed by voices/setup.bat) ---
+voices/applio/
+voices/models/
+voices/_removed/
+voices/*.log
+
+# --- General ---
+node_modules/
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+Thumbs.db
+*.tmp
+
+# One-off maintenance scripts
+js/fx.cjs

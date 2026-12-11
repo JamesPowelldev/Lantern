@@ -1,0 +1,26 @@
+{
+  "name": "lantern",
+  "version": "1.0.0",
+  "description": "A calm, local PDF reader that turns books into interactive pages and narrates them with on-device AI voices.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs --open"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "pdf",
+    "reader",
+    "ebook",
+    "tts",
+    "audiobook",
+    "kokoro",
+    "pdfjs"
+  ],
+  "author": "James Powell",
+  "license": "MIT",
+  "dependencies": {
+    "pdfjs-dist": "^4.10.38"
+  }
+}
